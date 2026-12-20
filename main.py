@@ -20,6 +20,7 @@ import re
 import threading
 import time
 import json
+import os
 import sys
 import traceback
 from datetime import datetime
@@ -76,8 +77,23 @@ RECEIVE_SAMPLE_RATE = 24000
 CHUNK_SIZE          = 1024
 
 def _get_api_key() -> str:
-    with open(API_CONFIG_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)["gemini_api_key"]
+    """Read the Gemini key from the environment, then the ignored local config."""
+    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+
+    try:
+        with open(API_CONFIG_PATH, "r", encoding="utf-8") as f:
+            key = json.load(f).get("gemini_api_key", "").strip()
+    except (OSError, json.JSONDecodeError):
+        key = ""
+
+    if not key:
+        raise RuntimeError(
+            "Gemini API key not configured. Set GEMINI_API_KEY or create "
+            "config/api_keys.json locally (never commit that file)."
+        )
+    return key
 
 
 def _load_system_prompt() -> str:

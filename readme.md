@@ -1,9 +1,10 @@
-# ⚙️ MARK L (50)
-### The Ultimate Cross-Platform Personal AI Assistant — By FatihMakes
+# CHAANAKYA — Personal AI Assistant
 
-> 📺 **[Watch the full setup video on YouTube](https://www.youtube.com/@FatihMakes)**
+This repository contains an adapted copy/continuation of **MARK L (50)**, originally published by **FatihMakes**. The upstream project and its original author are credited below; this README describes the feature set documented by that project and does not claim original authorship of the upstream implementation.
 
-A real-time voice AI that can hear, see, understand, and control your computer — on any OS. Supports Windows, macOS, and Linux. Built on the Gemini Live API for native audio streaming, delivering zero subscriptions and total digital autonomy.
+> Original project and creator: [FatihMakes](https://github.com/FatihMakes) · [Setup videos](https://www.youtube.com/@FatihMakes)
+
+The project is a cross-platform, voice-enabled desktop assistant built around the Gemini Live API. It is designed to support voice interaction, computer assistance, information retrieval, and configurable automation across Windows, macOS, and Linux.
 
 ---
 
@@ -96,8 +97,8 @@ News queries now run Gemini Grounded Search and DuckDuckGo news simultaneously i
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/FatihMakes/Mark-L.git
-cd Mark-L
+git clone https://github.com/akhilesh-g18/chaanakya_v1.git
+cd chaanakya_v1
 pip install -r requirements.txt
 python main.py
 ```
@@ -156,10 +157,9 @@ Mark L/
 
 ---
 
-## ⚠️ License
+## License and attribution
 
-Personal and non-commercial use only.
-Licensed under **[Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**.
+The upstream MARK L project is identified as personal and non-commercial and is licensed under **[Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**. Retain the original attribution and review the upstream license before redistributing or modifying the project.
 
 ---
 

@@ -100,12 +100,31 @@ News queries now run Gemini Grounded Search and DuckDuckGo news simultaneously i
 git clone https://github.com/akhilesh-g18/chaanakya_v1.git
 cd chaanakya_v1
 pip install -r requirements.txt
+# Set GEMINI_API_KEY in your environment before starting
 python main.py
 ```
 
 > ⚠️ **Installation Note:** Some OS-specific dependencies are not bundled in `requirements.txt` to keep the repo lightweight. If you hit a `ModuleNotFoundError`, install the missing package with `pip install <module_name>`.
 
 ---
+
+## 🔐 Configuration
+
+Set your Gemini API key as an environment variable before launching the app.
+
+**Windows PowerShell (current terminal):**
+```powershell
+$env:GEMINI_API_KEY = "your-new-gemini-api-key"
+python main.py
+```
+
+**macOS / Linux:**
+```bash
+export GEMINI_API_KEY="your-new-gemini-api-key"
+python main.py
+```
+
+Alternatively, copy `config/api_keys.example.json` to `config/api_keys.json` and add your key locally. The real `api_keys.json` and runtime memory file are ignored by Git. Never commit API keys or personal memory data.
 
 ## 📋 Requirements
 
@@ -114,7 +133,7 @@ python main.py
 | **OS** | Windows 10/11, macOS, or Linux |
 | **Python** | 3.11 or 3.12 |
 | **Microphone** | Required for voice interaction |
-| **API Key** | Free Gemini API key (`config/api_keys.json`) |
+| **API Key** | Gemini API key supplied through the `GEMINI_API_KEY` environment variable or a local ignored config file |
 
 ---
 
@@ -147,12 +166,12 @@ Mark L/
 │   ├── dev_agent.py          # Developer task agent
 │   └── desktop.py            # Desktop and taskbar control
 ├── memory/
-│   ├── memory_manager.py     # Load/save long_term.json — sessions, monitors, identity
-│   └── long_term.json        # Persistent store: identity, preferences, projects, sessions, monitors
+│   └── memory_manager.py     # Load/save local runtime memory
 ├── core/
 │   └── prompt.txt            # Assistant personality and tool-routing rules
 └── config/
-    └── api_keys.json         # API key, OS setting, assistant name, user name
+    ├── __init__.py           # Configuration helpers
+    └── api_keys.example.json # Safe local configuration template
 ```
 
 ---

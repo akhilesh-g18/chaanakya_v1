@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ def ensure_config_dir() -> None:
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
 def config_exists() -> bool:
-    return CONFIG_FILE.exists()
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip()) or CONFIG_FILE.exists()
 
 def save_api_keys(gemini_api_key: str) -> None:
     ensure_config_dir()
@@ -44,7 +45,7 @@ def load_api_keys() -> dict:
         return {}
 
 def get_gemini_key() -> str | None:
-    return load_api_keys().get("gemini_api_key")
+    return os.environ.get("GEMINI_API_KEY", "").strip() or load_api_keys().get("gemini_api_key")
 
 def is_configured() -> bool:
     key = get_gemini_key()
